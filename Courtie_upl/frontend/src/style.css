@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background:
+    linear-gradient(120deg, rgba(34, 197, 94, 0.08), transparent 28rem),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.14), transparent 26rem),
+    radial-gradient(circle at 15% 40%, rgba(249, 115, 22, 0.11), transparent 22rem),
+    #f8fbf7;
+  color: #142033;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 16%, transparent 0 3.4rem, rgba(37, 99, 235, 0.055) 3.45rem 3.6rem, transparent 3.65rem),
+    radial-gradient(circle at 92% 18%, transparent 0 4.8rem, rgba(249, 115, 22, 0.06) 4.85rem 5rem, transparent 5.05rem),
+    linear-gradient(90deg, transparent 0 7rem, rgba(34, 197, 94, 0.035) 7rem 7.1rem, transparent 7.1rem),
+    repeating-linear-gradient(115deg, rgba(15, 23, 42, 0.025) 0 1px, transparent 1px 4rem);
+  opacity: 0.85;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, transparent 0 5.6rem, rgba(249, 115, 22, 0.105) 5.68rem 5.88rem, transparent 5.96rem) left -4.8rem top 20rem / 16rem 16rem no-repeat,
+    radial-gradient(circle, transparent 0 8rem, rgba(37, 99, 235, 0.08) 8.08rem 8.28rem, transparent 8.36rem) right -6rem top 8.5rem / 22rem 22rem no-repeat,
+    linear-gradient(90deg, transparent 0 49%, rgba(34, 197, 94, 0.075) 49% 51%, transparent 51%) right -2rem top 28rem / 14rem 24rem no-repeat,
+    linear-gradient(0deg, transparent 0 49%, rgba(34, 197, 94, 0.075) 49% 51%, transparent 51%) right -2rem top 28rem / 14rem 24rem no-repeat,
+    radial-gradient(circle, transparent 0 3rem, rgba(34, 197, 94, 0.075) 3.05rem 3.2rem, transparent 3.25rem) right 1rem top 35rem / 10rem 10rem no-repeat,
+    linear-gradient(132deg, transparent 0 46%, rgba(15, 23, 42, 0.045) 46% 47.6%, transparent 47.6%) left -5rem bottom 8rem / 24rem 18rem no-repeat,
+    radial-gradient(ellipse at 20% 80%, transparent 0 4rem, rgba(59, 130, 246, 0.07) 4.08rem 4.24rem, transparent 4.32rem) left -2rem bottom 0 / 18rem 15rem no-repeat,
+    repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.035) 0 0.12rem, transparent 0.12rem 1.2rem) right -2rem bottom 6rem / 18rem 7rem no-repeat;
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  body::after {
+    opacity: 0.35;
+  }
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+button,
+a,
+input,
+select {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+}
+
+.court-surface {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(236, 253, 245, 0.86)),
+    radial-gradient(circle at 18% 20%, rgba(34, 197, 94, 0.18), transparent 20rem),
+    radial-gradient(circle at 88% 24%, rgba(37, 99, 235, 0.18), transparent 18rem),
+    radial-gradient(circle at 72% 92%, rgba(249, 115, 22, 0.18), transparent 18rem);
+}
+
+.court-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgba(15, 23, 42, 0.08) 12% 12.4%, transparent 12.4% 87.6%, rgba(15, 23, 42, 0.08) 87.6% 88%, transparent 88%),
+    linear-gradient(0deg, transparent 0 49.6%, rgba(15, 23, 42, 0.08) 49.6% 50.4%, transparent 50.4%),
+    radial-gradient(circle at 50% 50%, transparent 0 5.6rem, rgba(15, 23, 42, 0.08) 5.65rem 5.82rem, transparent 5.88rem);
+  opacity: 0.78;
+}
+
+.discovery-shell {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(240, 253, 244, 0.92), rgba(239, 246, 255, 0.9) 52%, rgba(255, 247, 237, 0.86)),
+    #ffffff;
+}
+
+.discovery-shell::before,
+.discovery-shell::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.discovery-shell::before {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 9%, rgba(37, 99, 235, 0.08) 9% 9.25%, transparent 9.25% 90.75%, rgba(37, 99, 235, 0.08) 90.75% 91%, transparent 91%),
+    linear-gradient(0deg, transparent 0 49.75%, rgba(34, 197, 94, 0.1) 49.75% 50.25%, transparent 50.25%),
+    repeating-linear-gradient(135deg, rgba(15, 23, 42, 0.035) 0 1px, transparent 1px 18px);
+  opacity: 0.72;
+}
+
+.discovery-shell::after {
+  right: -9rem;
+  bottom: -8rem;
+  height: 26rem;
+  width: 26rem;
+  border: 2.4rem solid rgba(249, 115, 22, 0.12);
+  border-radius: 999px;
+}
+
+.discovery-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.courtie-logo-mark {
+  position: relative;
+  display: inline-flex;
+  height: 2.9rem;
+  width: 2.9rem;
+  flex-shrink: 0;
+  border-radius: 1rem;
+  box-shadow:
+    0 16px 34px rgba(16, 185, 129, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 26px rgba(59, 130, 246, 0.22);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.group:hover .courtie-logo-mark {
+  transform: translateY(-1px) rotate(-2deg);
+  box-shadow:
+    0 18px 38px rgba(16, 185, 129, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.95),
+    0 0 30px rgba(249, 115, 22, 0.28);
+}
+
+.sports-culture-panel {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(34, 197, 94, 0.18), transparent 16rem),
+    radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.15), transparent 15rem),
+    radial-gradient(circle at 70% 90%, rgba(249, 115, 22, 0.17), transparent 15rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(236, 253, 245, 0.9) 45%, rgba(239, 246, 255, 0.88)),
+    #ffffff;
+}
+
+.sports-culture-panel::before,
+.sports-culture-panel::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.sports-culture-panel::before {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 13%, rgba(15, 23, 42, 0.06) 13% 13.28%, transparent 13.28%),
+    linear-gradient(0deg, transparent 0 54%, rgba(34, 197, 94, 0.09) 54% 54.28%, transparent 54.28%),
+    radial-gradient(circle at 54% 50%, transparent 0 4.4rem, rgba(37, 99, 235, 0.085) 4.45rem 4.6rem, transparent 4.65rem),
+    repeating-linear-gradient(-30deg, rgba(15, 23, 42, 0.028) 0 1px, transparent 1px 18px);
+  opacity: 0.72;
+}
+
+.sports-culture-panel::after {
+  right: -6rem;
+  top: 7rem;
+  height: 16rem;
+  width: 16rem;
+  border: 1.35rem solid rgba(249, 115, 22, 0.1);
+  border-radius: 999px;
+}
+
+.sports-culture-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.culture-tile::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1rem;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor 0 18%, transparent 18% 28%, currentColor 28% 46%, transparent 46%);
+  opacity: 0.18;
+}
+
+.diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 23, 42, 0.05) 0,
+    rgba(15, 23, 42, 0.05) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+.activity-pulse {
+  position: relative;
+}
+
+.activity-pulse::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  height: 10px;
+  width: 10px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+}

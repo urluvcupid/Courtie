@@ -1,0 +1,62 @@
+# Courtie Project Context
+
+Courtie is a web-based information system for discovering and coordinating informal public sports activities.
+
+The system helps users:
+- find public sports venues on an interactive map
+- see current activity at venues
+- see current player count
+- mark themselves as "playing" or "joining"
+- see skill levels of other players
+- use basic venue-based communication
+- use the system safely with minimal personal data
+
+This is an MVP for university final project defense.
+
+Tech stack:
+- Frontend: Vue 3
+- Backend: FastAPI
+- Database: SQLite
+- Map: Leaflet + OpenStreetMap
+- API style: REST
+
+Important constraints:
+- Do not add authentication for MVP.
+- Do not store real names.
+- Do not store phone numbers.
+- Do not store emails.
+- Do not store exact user location history.
+- Store only username, skill level, age group, venue status, and venue messages.
+- Keep the UI simple and clean.
+- This is not a social network. It is a coordination tool.
+
+Core features:
+1. Interactive map of sports venues.
+2. Venue list and sport type filters.
+3. Venue details page.
+4. Current player count.
+5. Join / playing status form.
+6. Skill level visibility.
+7. Simple venue-based message board.
+8. Adoption predictor based on four 1–5 answers.
+
+Adoption predictor rule:
+If at least 3 out of 4 answers are 4 or 5, predict "Likely to use Courtie".
+Otherwise predict "Not likely to use Courtie".
+
+## Current implemented state
+
+Courtie currently includes:
+- JWT authentication
+- user profile
+- public profiles
+- authenticated venue join/leave
+- messages and own-message deletion
+- reporting and admin moderation
+- admin venue management
+- scheduled games/events
+- one active created event per user
+- creator/admin game editing/deletion
+- game lifecycle filtering
+- venue sport type enforced for games
+- colorful sports-product UI
